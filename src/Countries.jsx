@@ -1,20 +1,16 @@
 import React, { useEffect, useState } from "react";
 
+
 function CountriesApp() {
   const [countries, setCountries] = useState([]);
 
   useEffect(() => {
-    
-    const timer = setTimeout(() => {
-      fetch("https://xcountries-backend.labs.crio.do/all")
-        .then((res) => res.json())
-        .then((data) => setCountries(data))
-        .catch((err) => {
-          console.error("Error fetching data:", err);
-        });
-    }, 100); // 100ms delay
-
-    return () => clearTimeout(timer);
+    fetch("https://xcountries-backend.labs.crio.do/all")
+      .then((res) => res.json())
+      .then((data) => setCountries(data))
+      .catch((err) => {
+        console.error("Error fetching data:", err);
+      });
   }, []);
 
   return (
